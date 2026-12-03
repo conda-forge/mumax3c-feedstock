@@ -1,13 +1,13 @@
 {% set name = "mumax3c" %}
-{% set version = "0.4.0" %}
+{% set version = "0.5.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: dd2a1aa74233093497d22856a13b611281ca34d9fea84e6955a565fc2495023f
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: a8e84762eeb8702107034fd2ad8f129fa1b73c8c42bc61841d1599d52acb7474
 
 build:
   noarch: python
