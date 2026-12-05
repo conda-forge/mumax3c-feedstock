@@ -31,6 +31,10 @@ test:
   imports:
     - mumax3c
   commands:
+    # deepcomparer is a hard requirement of upstream metadata but is only used by
+    # the optional k3d.headless module and has no conda-forge package
+    # https://github.com/conda-forge/k3d-feedstock/blob/7c7e4345c6d37ab0402224c6019f1b7eb75cd020/recipe/meta.yaml#L41-L43
+    - pip install deepcomparer
     - pip check
     # running unittests would require a GPU and a separate Mumax3 installation
   requires:
