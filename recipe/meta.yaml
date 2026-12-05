@@ -1,13 +1,13 @@
 {% set name = "mumax3c" %}
-{% set version = "0.4.0" %}
+{% set version = "0.5.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: dd2a1aa74233093497d22856a13b611281ca34d9fea84e6955a565fc2495023f
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: a8e84762eeb8702107034fd2ad8f129fa1b73c8c42bc61841d1599d52acb7474
 
 build:
   noarch: python
@@ -18,18 +18,23 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
+    - setuptools
   run:
     - python >={{ python_min }}
-    - micromagneticmodel >=0.65.0
-    - micromagnetictests >=0.64.0
+    - micromagneticmodel >=0.66.0
+    - micromagnetictests >=0.64.1
     - scipy
-    - ubermagtable >=0.62.0
-    - ubermagutil >=0.64.0
+    - ubermagtable >=0.63.0
+    - ubermagutil >=0.64.1
 
 test:
   imports:
     - mumax3c
   commands:
+    # deepcomparer is a hard requirement of upstream metadata but is only used by
+    # the optional k3d.headless module and has no conda-forge package
+    # https://github.com/conda-forge/k3d-feedstock/blob/7c7e4345c6d37ab0402224c6019f1b7eb75cd020/recipe/meta.yaml#L41-L43
+    - pip install deepcomparer
     - pip check
     # running unittests would require a GPU and a separate Mumax3 installation
   requires:
